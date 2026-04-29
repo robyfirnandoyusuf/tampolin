@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tampolin — Apl Tampol Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Bungee&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dotted-bg"></div>
+
+  <!-- Decorative floating stickers -->
+  <div class="sticker sticker-tr">🩴</div>
+  <div class="sticker sticker-bl">✋</div>
+
+  <!-- Header -->
+  <header>
+    <h1 class="title">TAMPOLIN</h1>
+    <p class="subtitle">
+      Apl tampol online — masukin nama & foto musuhmu, terus tampols sampe puas 🔥
+    </p>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <!-- Slap Counter -->
+    <div class="counter-wrap">
+      <div class="counter-label">SLAP COUNTER</div>
+      <div class="counter-box">
+        <div id="counter" class="counter-number">0</div>
+      </div>
+      <button id="resetBtn" class="reset-btn" hidden>reset counter</button>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+      <!-- Image area -->
+      <div class="image-wrap">
+        <div id="imageShake" class="image-shake">
+          <img id="targetImage" alt="target" draggable="false" />
+        </div>
+        <!-- Animation layers (filled by JS) -->
+        <div id="markLayer" class="anim-layer"></div>
+        <div id="weaponLayer" class="anim-layer"></div>
+        <div id="textLayer" class="anim-layer"></div>
+        <!-- Name plate -->
+        <div id="namePlate" class="name-plate" hidden>
+          <p id="nameText"></p>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="inputs">
+        <input
+          type="text"
+          id="nameInput"
+          placeholder="Nama musuh kamu..."
+        />
+        <div class="row">
+          <input
+            type="text"
+            id="urlInput"
+            placeholder="Link foto musuh (URL)..."
+          />
+          <button type="button" id="uploadBtn" title="Upload dari galeri">📁</button>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <!-- Big red button -->
+      <button id="slapBtn" class="slap-btn">
+        TAMPOLS IT BABY!!! 👋
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span>Tampolin — bikinan iseng</span>
+    <button id="soundBtn" class="sound-btn">🔊 SOUND ON</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+/* ============================================
+   TAMPOLIN — stylesheet
+   ============================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: #fef3c7;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Background pattern ---------- */
+.dotted-bg {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(#dc262615 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Floating decorative stickers ---------- */
+.sticker {
+  position: absolute;
+  font-size: 3rem;
+  animation: float 3s ease-in-out infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+.sticker-tr {
+  top: 1.5rem;
+  right: 1.5rem;
+}
+.sticker-bl {
+  bottom: 8rem;
+  left: 2rem;
+  font-size: 2.5rem;
+  animation-delay: 1s;
+}
+@media (max-width: 768px) {
+  .sticker {
+    display: none;
+  }
+}
+
+/* ---------- Header ---------- */
+header {
+  position: relative;
+  z-index: 10;
+  padding: 2rem 1rem 1rem;
+  text-align: center;
+}
+.title {
+  font-family: "Bungee", system-ui, sans-serif;
+  font-size: clamp(3rem, 9vw, 5rem);
+  color: #dc2626;
+  display: inline-block;
+  transform: rotate(-2deg);
+  text-shadow: 4px 4px 0 #000;
+  letter-spacing: 1px;
+}
+.subtitle {
+  font-size: 0.95rem;
+  color: #404040;
+  margin: 0.75rem auto 0;
+  max-width: 32rem;
+  padding: 0 1rem;
+}
+
+/* ---------- Main layout ---------- */
+main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem 1rem 2rem;
+}
+@media (min-width: 768px) {
+  main {
+    flex-direction: row;
+    gap: 3rem;
+    align-items: center;
+  }
+}
+
+/* ---------- Counter ---------- */
+.counter-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .counter-wrap {
+    align-items: flex-end;
+  }
+}
+.counter-label {
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 1.25rem;
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 0.95rem;
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+  transform: rotate(-1deg);
+  letter-spacing: 0.5px;
+}
+.counter-box {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 1rem;
+  padding: 1rem 2rem;
+  box-shadow: 6px 6px 0 #000;
+  transform: rotate(1deg);
+}
+.counter-number {
+  font-family: "Bungee", system-ui, sans-serif;
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  color: #000;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.counter-number.bump {
+  animation: bumpCount 0.25s ease-out;
+}
+.reset-btn {
+  margin-top: 0.75rem;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  font-size: 0.75rem;
+  color: #525252;
+  cursor: pointer;
+}
+.reset-btn:hover {
+  color: #dc2626;
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 1rem;
+  box-shadow: 8px 8px 0 #000;
+  width: 100%;
+  max-width: 24rem;
+  overflow: hidden;
+}
+
+/* ---------- Image area ---------- */
+.image-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+.image-shake {
+  width: 100%;
+  height: 100%;
+}
+.image-shake.shake {
+  animation: shakeFace 0.5s ease-in-out;
+}
+.image-shake img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+  display: block;
+}
+
+.anim-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Flying weapon */
+.weapon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: min(50vw, 180px);
+  animation: slapIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Red palm mark */
+.red-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 8rem;
+  color: #dc2626;
+  filter: blur(2px);
+  animation: redMark 0.6s ease-out forwards;
+}
+
+/* SFX text "PLAK!" */
+.sfx {
+  position: absolute;
+  font-family: "Bungee", system-ui, sans-serif;
+  color: #dc2626;
+  font-size: clamp(28px, 8vw, 56px);
+  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000,
+    -1px 1px 0 #000;
+  -webkit-text-stroke: 1px #000;
+  animation: popText 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Name plate */
+.name-plate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 0.75rem;
+}
+.name-plate p {
+  font-family: "Lilita One", system-ui, sans-serif;
+  color: #fff;
+  font-size: 1.125rem;
+}
+
+/* ---------- Inputs ---------- */
+.inputs {
+  padding: 1rem;
+  background: #fafafa;
+  border-top: 4px solid #000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.inputs input[type="text"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #000;
+  border-radius: 0.5rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.875rem;
+  background: #fff;
+}
+.inputs input[type="text"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #dc2626;
+}
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+.row input {
+  flex: 1;
+  min-width: 0;
+}
+#uploadBtn {
+  padding: 0.75rem;
+  border: 2px solid #000;
+  border-radius: 0.5rem;
+  background: #fde047;
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-size: 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#uploadBtn:hover {
+  background: #facc15;
+}
+
+/* ---------- Big red button ---------- */
+.slap-btn {
+  width: 100%;
+  background: #dc2626;
+  color: #fff;
+  font-family: "Bungee", system-ui, sans-serif;
+  font-size: 1.4rem;
+  padding: 1.25rem;
+  border: none;
+  border-top: 4px solid #000;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.5px;
+}
+.slap-btn:hover {
+  background: #b91c1c;
+}
+.slap-btn:active {
+  background: #991b1b;
+  transform: scale(0.98);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  position: relative;
+  z-index: 10;
+  background: #000;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+.sound-btn {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #fff;
+  font-family: "Lilita One", system-ui, sans-serif;
+  cursor: pointer;
+}
+.sound-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes slapIn {
+  0% {
+    transform: translate(-200%, -50%) rotate(-45deg) scale(0.5);
+    opacity: 0;
+  }
+  40% {
+    transform: translate(-50%, -50%) rotate(15deg) scale(1.4);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(0) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes shakeFace {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  15% { transform: translate(-8px, 2px) rotate(-2deg); }
+  30% { transform: translate(7px, -3px) rotate(2deg); }
+  45% { transform: translate(-5px, 4px) rotate(-1.5deg); }
+  60% { transform: translate(6px, -2px) rotate(1deg); }
+  75% { transform: translate(-3px, 1px) rotate(-0.5deg); }
+}
+
+@keyframes popText {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(-15deg);
+    opacity: 0;
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.4) rotate(8deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.1) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+    opacity: 0;
+  }
+}
+
+@keyframes bumpCount {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.4); color: #dc2626; }
+  100% { transform: scale(1); }
+}
+
+@keyframes redMark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  30% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
